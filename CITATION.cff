@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use Micrographia, please cite the repository and the version or commit used."
+title: "Micrographia: The Science of Seeing"
+type: software
+authors:
+  - family-names: "Prakash"
+    given-names: "Kirti"
+repository-code: "https://github.com/kirtiprakash/Micrographia"
+url: "https://kirtiprakash.github.io/Micrographia/"
+license: MIT
+abstract: "An interactive educational platform for microscopy, spanning optical principles, specimen preparation, instrumentation, quantitative imaging and computational analysis."
