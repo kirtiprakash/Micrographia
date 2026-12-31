@@ -1,0 +1,10 @@
+const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
+const {validate,filter}=require("../assets/epfl-atlas.js");
+const data=JSON.parse(fs.readFileSync(path.join(__dirname,"../data/epfl-srm.json"),"utf8"));const rows=validate(data);
+assert.equal(rows.length,41);assert.equal(rows.filter(x=>x.status==="indexed").length,32);assert.equal(rows.filter(x=>x.status==="unavailable").length,9);
+assert.equal(new Set(rows.flatMap(x=>x.files.map(f=>f.url))).size,246);
+assert.equal(filter(rows,"","3D simulated SMLM").length,10);assert.equal(filter(rows,"","","unavailable").length,9);
+assert(filter(rows,"beads").some(x=>x.name.includes("beads")));assert.equal(filter(rows,"unlikely-value-123").length,0);
+assert.throws(()=>validate({...data,datasets:[{...rows[0],url:"https://example.com"}]}));
+assert.throws(()=>validate({...data,datasets:[{...rows[0],files:[{url:"javascript:alert(1)"}]}]}));
+console.log("PASS: 41 source pages, 246 links, source-domain and filter tests.");

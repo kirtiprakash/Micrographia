@@ -1,0 +1,11 @@
+const assert=require("node:assert/strict");
+const fs=require("node:fs"),path=require("node:path");
+const {publicRecords,search}=require("../assets/data-atlas.js");
+const manifest=JSON.parse(fs.readFileSync(path.join(__dirname,"../data/datasets.json"),"utf8"));
+assert.equal(manifest.schemaVersion,1);
+assert.equal(publicRecords(manifest).length,manifest.datasets.length,"All committed entries must be complete and public");
+const sample={id:"example",title:"Example microtubules",technique:"STORM",kind:"experimental",visibility:"public",licence:"CC BY 4.0",attribution:"Example",description:"Sample for tests only",files:[{label:"Localisations",format:"CSV",url:"https://example.org/data"}]};
+const fixture={schemaVersion:1,datasets:[sample,{...sample,id:"private",visibility:"private"},{...sample,id:"invalid",files:[{label:"Unsafe",format:"CSV",url:"javascript:alert(1)"}]},{...sample,id:"missing",licence:""},sample]};
+const records=publicRecords(fixture);
+assert.equal(records.length,1);assert.equal(search(records,"microtubules csv","STORM","experimental").length,1);assert.equal(search(records,"","PALM").length,0);assert.equal(search(records,"","","simulated").length,0);assert.throws(()=>publicRecords({schemaVersion:2,datasets:[]}));
+console.log("Data Atlas catalogue validation and filter tests passed.");

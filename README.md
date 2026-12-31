@@ -41,12 +41,21 @@ Open http://localhost:8000 in your browser.
 
 Stable links to individual laboratories use `?view=lab&id=31` (for example, confocal microscopy). Keep existing laboratory IDs stable.
 
+## SMLM Data Atlas
+
+The `?view=datasets` page reads the public-only catalogue in `data/datasets.json`. Raw data remain in Google Drive or their original archive. See [the publication workflow](docs/smlm-data-atlas.md) for metadata, approval, licensing and privacy controls.
+
+## EPFL reference data
+
+The `?view=epfl` page indexes the EPFL Super-Resolution Microscopy Hub. The public catalogue contains original EPFL URLs, not private Drive folders or redistributed data. It includes legacy unavailable pages marked explicitly. Run `node tests/check-epfl.cjs` to validate the index.
+
 ## Development and testing
 
 With Node.js installed:
 
 ```sh
 node tests/check-models.cjs
+node tests/check-datasets.cjs
 ```
 
 Also test changed pages in a real browser, including mobile navigation, focus mode, keyboard accessibility and export controls.
